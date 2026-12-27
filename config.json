@@ -1,0 +1,137 @@
+{
+  "settings": {
+    "poll_interval_minutes": 10,
+    "max_posts_per_feed_per_run": 20,
+    "minimum_score": 0,
+    "user_agent": "MultiverseRedditRelay/1.0 (Discord RSS automation)",
+    "state_file": "data/seen.json",
+    "max_age_hours": 168,
+    "dry_run": false
+  },
+  "franchises": {
+    "one_piece": {
+      "label": "One Piece",
+      "enabled": true,
+      "subreddits": [
+        {
+          "name": "OnePiece",
+          "sort": "new"
+        },
+        {
+          "name": "OnePiece",
+          "sort": "rising"
+        }
+      ],
+      "include_keywords": [],
+      "exclude_keywords": [
+        "spoiler",
+        "leak"
+      ],
+      "minimum_score": 0,
+      "routes": {
+        "image": "ONE_PIECE_IMAGE_WEBHOOK",
+        "video": "ONE_PIECE_VIDEO_WEBHOOK",
+        "discussion": "ONE_PIECE_DISCUSSION_WEBHOOK",
+        "news": "ONE_PIECE_NEWS_WEBHOOK",
+        "other": "ONE_PIECE_OTHER_WEBHOOK"
+      }
+    },
+    "ben_10": {
+      "label": "Ben 10",
+      "enabled": true,
+      "subreddits": [
+        {
+          "name": "Ben10",
+          "sort": "new"
+        },
+        {
+          "name": "Ben10",
+          "sort": "rising"
+        }
+      ],
+      "include_keywords": [],
+      "exclude_keywords": [
+        "spoiler",
+        "leak"
+      ],
+      "minimum_score": 0,
+      "routes": {
+        "image": "BEN10_IMAGE_WEBHOOK",
+        "video": "BEN10_VIDEO_WEBHOOK",
+        "discussion": "BEN10_DISCUSSION_WEBHOOK",
+        "news": "BEN10_NEWS_WEBHOOK",
+        "other": "BEN10_OTHER_WEBHOOK"
+      }
+    },
+    "doraemon": {
+      "label": "Doraemon",
+      "enabled": true,
+      "subreddits": [
+        {
+          "name": "Doraemon",
+          "sort": "new"
+        }
+      ],
+      "include_keywords": [],
+      "exclude_keywords": [],
+      "minimum_score": 0,
+      "routes": {
+        "image": "DORAEMON_IMAGE_WEBHOOK",
+        "video": "DORAEMON_VIDEO_WEBHOOK",
+        "discussion": "DORAEMON_DISCUSSION_WEBHOOK",
+        "news": "DORAEMON_NEWS_WEBHOOK",
+        "other": "DORAEMON_OTHER_WEBHOOK"
+      }
+    },
+    "pokemon": {
+      "label": "Pok\u00e9mon",
+      "enabled": true,
+      "subreddits": [
+        {
+          "name": "pokemon",
+          "sort": "new"
+        },
+        {
+          "name": "pokemon",
+          "sort": "rising"
+        }
+      ],
+      "include_keywords": [],
+      "exclude_keywords": [
+        "spoiler",
+        "leak"
+      ],
+      "minimum_score": 0,
+      "routes": {
+        "image": "POKEMON_IMAGE_WEBHOOK",
+        "video": "POKEMON_VIDEO_WEBHOOK",
+        "discussion": "POKEMON_DISCUSSION_WEBHOOK",
+        "news": "POKEMON_NEWS_WEBHOOK",
+        "other": "POKEMON_OTHER_WEBHOOK"
+      }
+    },
+    "tensura": {
+      "label": "Tensura",
+      "enabled": true,
+      "subreddits": [
+        {
+          "name": "TenseiSlime",
+          "sort": "new"
+        }
+      ],
+      "include_keywords": [],
+      "exclude_keywords": [
+        "spoiler",
+        "leak"
+      ],
+      "minimum_score": 0,
+      "routes": {
+        "image": "TENSURA_IMAGE_WEBHOOK",
+        "video": "TENSURA_VIDEO_WEBHOOK",
+        "discussion": "TENSURA_DISCUSSION_WEBHOOK",
+        "news": "TENSURA_NEWS_WEBHOOK",
+        "other": "TENSURA_OTHER_WEBHOOK"
+      }
+    }
+  }
+}
