@@ -39,9 +39,9 @@ def log(message):
 
 
 def clean_html(value):
-    value = re.sub(r"<(script|style).*?>.*?</\\1>", " ", value or "", flags=re.I | re.S)
+    value = re.sub(r"<(script|style).*?>.*?</\1>", " ", value or "", flags=re.I | re.S)
     value = re.sub(r"<[^>]+>", " ", value)
-    return re.sub(r"\\s+", " ", html.unescape(value)).strip()
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()
 
 
 def links_from_entry(entry):
@@ -53,7 +53,7 @@ def links_from_entry(entry):
         value = entry.get(key, "")
         if isinstance(value, list):
             value = " ".join(str(x.get("value", "")) for x in value if isinstance(x, dict))
-        found.extend(re.findall(r"""https?://[^\\s"'<>]+""", str(value)))
+        found.extend(re.findall(r"""https?://[^\s"'<>]+""", str(value)))
     return list(dict.fromkeys(url.rstrip(").,]") for url in found))
 
 
@@ -123,7 +123,7 @@ def send_webhook(url, franchise, category, entry, links):
     embed = {
         "title": (entry.get("title") or "New Reddit post")[:240],
         "url": post_url,
-        "description": "\\n".join(lines)[:4000],
+        "description": "\n".join(lines)[:4000],
         "color": 5793266,
         "footer": {"text": f"{franchise} · {category} · Reddit"},
     }
