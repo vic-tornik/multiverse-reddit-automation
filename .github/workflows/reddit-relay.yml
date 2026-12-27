@@ -1,6 +1,8 @@
 name: Reddit Relay
 
 on:
+  push:
+    branches: ["fix/reddit-feed-diagnostics"]
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
@@ -13,7 +15,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Validate Python syntax
+        run: python -m py_compile main.py
+      - name: Validate JSON configuration
+        run: python -m json.tool config.json > /dev/null
+
   relay:
+    if: github.event_name != 'push'
+    needs: validate
     runs-on: ubuntu-latest
     env:
       ONE_PIECE_IMAGE_WEBHOOK: ${{ secrets.ONE_PIECE_IMAGE_WEBHOOK }}
